@@ -72,11 +72,43 @@
   .result-badge{display:inline-block;font-size:11px;letter-spacing:.25em;color:#fff;
     background:var(--accent-gold);padding:5px 14px;border-radius:4px;font-weight:800;margin-bottom:14px}
   .result-icon{font-size:52px;text-align:center;line-height:1;margin-bottom:14px}
-  .result-title{font-size:21px;font-weight:800;color:var(--main-wine);
-    line-height:1.5;text-align:center;margin-bottom:18px;
+  .result-title{text-align:center;margin-bottom:22px;
     padding-bottom:18px;border-bottom:1px dashed var(--accent-gold-soft)}
-  .result-scene{font-size:14px;color:var(--text-dark);line-height:1.9;
-    margin-bottom:24px}
+  .rt-meta{display:block;font-size:20px;font-weight:800;color:var(--main-wine);
+    line-height:1.55;margin-bottom:8px}
+  .rt-suffix{display:block;font-size:13px;color:var(--text-mute);font-weight:600;
+    letter-spacing:.05em}
+
+  /* Wine type info */
+  .wine-type{background:var(--bg-cream);border-left:3px solid var(--accent-gold);
+    padding:14px 16px;margin-bottom:22px;border-radius:8px}
+  .wt-label{font-size:10px;letter-spacing:.25em;color:var(--accent-gold);
+    font-weight:800;margin-bottom:6px}
+  .wt-text{font-size:13.5px;color:var(--text-dark);line-height:1.7}
+
+  /* Shelf POP - primary action (treasure hunt) */
+  .shelf-pop{background:linear-gradient(135deg,#FFF8E5 0%,#FFE9B0 100%);
+    border-radius:16px;padding:24px 16px 22px;text-align:center;margin-bottom:22px;
+    border:2px solid var(--main-wine);
+    box-shadow:0 4px 0 rgba(139,26,43,.15)}
+  .sp-header{font-size:12px;letter-spacing:.15em;color:var(--main-wine-dark);
+    font-weight:800;margin-bottom:14px}
+  .pop-frame{display:inline-block;background:var(--card-white);
+    border:3px solid var(--main-wine);border-radius:10px;
+    padding:14px 22px;font-size:21px;font-weight:800;color:var(--main-wine);
+    letter-spacing:.04em;box-shadow:0 4px 0 rgba(139,26,43,.25);
+    margin-bottom:16px;line-height:1.4;max-width:90%}
+  .sp-hint{font-size:12.5px;color:var(--text-dark);line-height:1.8}
+  .sp-hint .em{color:var(--main-wine);font-weight:700}
+
+  /* Story soft link (subtle) */
+  .story-soft-link{margin:22px 0 18px;padding:16px;text-align:center;
+    border-top:1px dashed var(--accent-gold-soft);
+    border-bottom:1px dashed var(--accent-gold-soft)}
+  .ssl-text{font-size:12px;color:var(--text-mute);font-style:italic;margin-bottom:8px}
+  .ssl-link{font-size:13px;color:var(--main-wine);font-weight:700;
+    text-decoration:none;border-bottom:1px solid var(--accent-gold);
+    padding-bottom:1px}
 
   /* === Password ticket === */
   .password-box{position:relative;background:linear-gradient(135deg,#FFF8E5 0%,#FFEFC2 100%);
@@ -205,18 +237,26 @@
   <div class="result-card">
     <span class="result-badge">あなたへのおすすめ</span>
     <div class="result-icon">🛋️</div>
-    <h2 class="result-title">『自分を甘やかす、<br>癒しのワイン体験』</h2>
-    <p class="result-scene">
-      お気に入りの映画、ふかふかのソファ。フルーティーな白ワインを片手に、今夜はあなただけの時間。
-      仕事も、SNSも、いったん全部おやすみ。グラスを傾けるたび、肩の力がふっと抜けていきます。
-    </p>
+    <h2 class="result-title">
+      <span class="rt-meta">『月明かりの下で<br>読みたくなる小説』</span>
+      <span class="rt-suffix">── みたいなワイン。</span>
+    </h2>
+    <div class="wine-type">
+      <div class="wt-label">WINE TYPE</div>
+      <p class="wt-text">果実味が豊かで、渋みが穏やか。<br>軽やかな白か、軽めの赤ワインのタイプです。</p>
+    </div>
+    <div class="shelf-pop">
+      <div class="sp-header">🏷️ 店内コーナーで探してみて</div>
+      <div class="pop-frame">自分を甘やかす夜に</div>
+      <p class="sp-hint">この POP を目印に、棚を探検！<br><span class="em">ピンとくるボトルが、あなたの運命の1本かも。</span></p>
+    </div>
     <div class="password-box">
-      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
-      <p class="pw-text"><span class="quote">「</span>癒し系のワインください<span class="quote">」</span></p>
-      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+      <p class="pw-lead">迷ったらスタッフへ <span class="arrow">↓</span> 合言葉で</p>
+      <p class="pw-text"><span class="quote">「</span>小説みたいなワインください<span class="quote">」</span></p>
+      <p class="pw-foot">スタッフが、あなたにぴったりの1本をご案内します</p>
     </div>
     <div class="pairing-block">
-      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-h">合わせやすい食べもの</div>
       <div class="pairing-chips">
         <span class="chip">🧀 チーズ</span>
         <span class="chip">🍖 生ハム</span>
@@ -224,9 +264,12 @@
         <span class="chip">🍫 ダークチョコ</span>
       </div>
     </div>
+    <div class="story-soft-link">
+      <p class="ssl-text">ちなみに ── こんなストーリーを持つワインもありますよ。</p>
+      <a href="wine-story.html" class="ssl-link">作り手の物語を読む →</a>
+    </div>
     <button class="retry-btn" data-retry>もう一度診断する</button>
   </div>
-  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
 </section>
 
 <!-- ===== 結果 B：パーティー系 ===== -->
@@ -234,18 +277,26 @@
   <div class="result-card">
     <span class="result-badge">あなたへのおすすめ</span>
     <div class="result-icon">🍻</div>
-    <h2 class="result-title">『みんなで盛り上がる、<br>楽しいワイン体験』</h2>
-    <p class="result-scene">
-      仲間と肩を寄せ、グラスを合わせる。気軽にゴクゴクいける1本があれば、その夜はずっと笑顔です。
-      味わいよりも、その場の空気を運ぶワイン。みんなで「これ美味しい！」って言い合える、そんな相棒を。
-    </p>
+    <h2 class="result-title">
+      <span class="rt-meta">『友達と笑い転げる<br>ホームパーティーの BGM』</span>
+      <span class="rt-suffix">── みたいなワイン。</span>
+    </h2>
+    <div class="wine-type">
+      <div class="wt-label">WINE TYPE</div>
+      <p class="wt-text">フレッシュで気軽。飲み疲れしない、<br>爽やかな白・スパークリング・軽めのロゼのタイプです。</p>
+    </div>
+    <div class="shelf-pop">
+      <div class="sp-header">🏷️ 店内コーナーで探してみて</div>
+      <div class="pop-frame">仲間と騒ぐ日に</div>
+      <p class="sp-hint">この POP を目印に、棚を探検！<br><span class="em">ラベルを見て「これだ！」と思える1本が、その夜の主役。</span></p>
+    </div>
     <div class="password-box">
-      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
-      <p class="pw-text"><span class="quote">「</span>みんなで盛り上がるワインください<span class="quote">」</span></p>
-      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+      <p class="pw-lead">迷ったらスタッフへ <span class="arrow">↓</span> 合言葉で</p>
+      <p class="pw-text"><span class="quote">「</span>パーティーみたいなワインください<span class="quote">」</span></p>
+      <p class="pw-foot">スタッフが、あなたにぴったりの1本をご案内します</p>
     </div>
     <div class="pairing-block">
-      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-h">合わせやすい食べもの</div>
       <div class="pairing-chips">
         <span class="chip">🍕 ピザ</span>
         <span class="chip">🍗 唐揚げ</span>
@@ -253,9 +304,12 @@
         <span class="chip">🍤 フィンガーフード</span>
       </div>
     </div>
+    <div class="story-soft-link">
+      <p class="ssl-text">ちなみに ── こんなストーリーを持つワインもありますよ。</p>
+      <a href="wine-story.html" class="ssl-link">作り手の物語を読む →</a>
+    </div>
     <button class="retry-btn" data-retry>もう一度診断する</button>
   </div>
-  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
 </section>
 
 <!-- ===== 結果 C：スペシャル系 ===== -->
@@ -263,18 +317,26 @@
   <div class="result-card">
     <span class="result-badge">あなたへのおすすめ</span>
     <div class="result-icon">🍽️</div>
-    <h2 class="result-title">『特別な夜を彩る、<br>ワンランク上のワイン体験』</h2>
-    <p class="result-scene">
-      いつもより少しだけ手の込んだ料理。テーブルに置かれた一本のワインが、夜を格別なものに変えてくれます。
-      何気ない平日の夜も、この一本で記念日に。グラスを合わせる相手も、きっと笑顔になるはずです。
-    </p>
+    <h2 class="result-title">
+      <span class="rt-meta">『映画のラストシーンに<br>流れる名曲』</span>
+      <span class="rt-suffix">── みたいなワイン。</span>
+    </h2>
+    <div class="wine-type">
+      <div class="wt-label">WINE TYPE</div>
+      <p class="wt-text">コクと深みがあって、料理を引き立てる。<br>中重口の赤や、樽熟成の白ワインのタイプです。</p>
+    </div>
+    <div class="shelf-pop">
+      <div class="sp-header">🏷️ 店内コーナーで探してみて</div>
+      <div class="pop-frame">今夜を特別に</div>
+      <p class="sp-hint">この POP を目印に、棚を探検！<br><span class="em">重厚なボトルに引き寄せられたら、その直感を信じて。</span></p>
+    </div>
     <div class="password-box">
-      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
-      <p class="pw-text"><span class="quote">「</span>特別な夜にぴったりのワインください<span class="quote">」</span></p>
-      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+      <p class="pw-lead">迷ったらスタッフへ <span class="arrow">↓</span> 合言葉で</p>
+      <p class="pw-text"><span class="quote">「</span>名曲みたいなワインください<span class="quote">」</span></p>
+      <p class="pw-foot">スタッフが、あなたにぴったりの1本をご案内します</p>
     </div>
     <div class="pairing-block">
-      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-h">合わせやすい食べもの</div>
       <div class="pairing-chips">
         <span class="chip">🥩 ステーキ</span>
         <span class="chip">🍝 パスタ</span>
@@ -282,9 +344,12 @@
         <span class="chip">🐟 白身魚のソテー</span>
       </div>
     </div>
+    <div class="story-soft-link">
+      <p class="ssl-text">ちなみに ── こんなストーリーを持つワインもありますよ。</p>
+      <a href="wine-story.html" class="ssl-link">作り手の物語を読む →</a>
+    </div>
     <button class="retry-btn" data-retry>もう一度診断する</button>
   </div>
-  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
 </section>
 
 <!-- ===== 結果 D：冒険系 ===== -->
@@ -292,18 +357,26 @@
   <div class="result-card">
     <span class="result-badge">あなたへのおすすめ</span>
     <div class="result-icon">✨</div>
-    <h2 class="result-title">『まだ知らない味に出会う、<br>発見のワイン体験』</h2>
-    <p class="result-scene">
-      いつもの一本も悪くない。でも今夜は、ちょっと冒険してみませんか。
-      まだ見たことのない景色が、グラスの中で待っています。「こんな味があったんだ」── そんな小さな発見が、明日のあなたの引き出しを増やしてくれます。
-    </p>
+    <h2 class="result-title">
+      <span class="rt-meta">『まだ知らない街への<br>片道切符』</span>
+      <span class="rt-suffix">── みたいなワイン。</span>
+    </h2>
+    <div class="wine-type">
+      <div class="wt-label">WINE TYPE</div>
+      <p class="wt-text">珍しい品種・産地、いつもと違う出会い。<br>個性派や自然派など、未知のタイプです。</p>
+    </div>
+    <div class="shelf-pop">
+      <div class="sp-header">🏷️ 店内コーナーで探してみて</div>
+      <div class="pop-frame">未知の味に出会う</div>
+      <p class="sp-hint">この POP を目印に、棚を探検！<br><span class="em">見たことのないラベル、聞いたことのない名前。<br>それこそが冒険の入口。</span></p>
+    </div>
     <div class="password-box">
-      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
-      <p class="pw-text"><span class="quote">「</span>ちょっと変わったワインください<span class="quote">」</span></p>
-      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+      <p class="pw-lead">迷ったらスタッフへ <span class="arrow">↓</span> 合言葉で</p>
+      <p class="pw-text"><span class="quote">「</span>片道切符みたいなワインください<span class="quote">」</span></p>
+      <p class="pw-foot">スタッフが、あなたにぴったりの1本をご案内します</p>
     </div>
     <div class="pairing-block">
-      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-h">合わせやすい食べもの</div>
       <div class="pairing-chips">
         <span class="chip">🌶️ エスニック料理</span>
         <span class="chip">🧀 個性派チーズ</span>
@@ -311,9 +384,12 @@
         <span class="chip">🍢 燻製おつまみ</span>
       </div>
     </div>
+    <div class="story-soft-link">
+      <p class="ssl-text">ちなみに ── こんなストーリーを持つワインもありますよ。</p>
+      <a href="wine-story.html" class="ssl-link">作り手の物語を読む →</a>
+    </div>
     <button class="retry-btn" data-retry>もう一度診断する</button>
   </div>
-  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
 </section>
 
 <!-- ===== バル誘導バナー ===== -->
