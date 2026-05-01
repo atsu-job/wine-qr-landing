@@ -7,8 +7,8 @@
 import qrcode
 from qrcode.constants import ERROR_CORRECT_H
 
-# ─── 公開URL（Cloudflare Tunnel 経由で誰でもアクセス可能） ───
-URL = "https://colours-grow-optimal-terrorism.trycloudflare.com/wine-enjoy.html"
+# ─── 公開URL（GitHub Pages・本番運用URL） ───
+URL = "https://atsu-job.github.io/wine-qr-landing/wine-enjoy.html"
 
 JOBS = [
     ("wine-guide-qr.png", URL, "公開URL"),
