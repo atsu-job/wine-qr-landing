@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8B1A2B">
+<title>ワインって、こんなに楽しい｜イオンリカー碑文谷店</title>
+<style>
+  :root{
+    --bg-cream:#FDF8F0;
+    --main-wine:#8B1A2B;
+    --main-wine-dark:#6E1422;
+    --accent-gold:#C9A84C;
+    --accent-gold-soft:#E5D49A;
+    --text-dark:#2D1A20;
+    --text-mute:#6E5B5F;
+    --card-white:#FFFFFF;
+    --shadow:0 2px 12px rgba(45,26,32,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg-cream);color:var(--text-dark);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+    line-height:1.7;-webkit-text-size-adjust:100%}
+  body{max-width:480px;margin:0 auto;background:var(--bg-cream);overflow-x:hidden}
+  img{max-width:100%;display:block}
+
+  /* === Hero (First View) === */
+  .hero{background:linear-gradient(160deg,var(--main-wine) 0%,var(--main-wine-dark) 100%);
+    color:#fff;padding:36px 24px 32px;position:relative;text-align:center}
+  .hero .badge{display:inline-block;font-size:11px;letter-spacing:.2em;
+    color:var(--main-wine);background:var(--accent-gold);
+    padding:5px 14px;border-radius:999px;margin-bottom:14px;font-weight:800}
+  .hero h1{font-size:26px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+  .hero .sub{color:var(--accent-gold);font-size:13px;margin-top:10px;font-weight:500}
+
+  /* === Beginner intro card (within first view) === */
+  .intro{background:var(--card-white);margin:-24px 16px 0;border-radius:16px;
+    padding:22px 20px;box-shadow:0 6px 20px rgba(45,26,32,.10);
+    border-top:3px solid var(--accent-gold);position:relative;z-index:2}
+  .intro .lead{font-size:15px;font-weight:700;color:var(--main-wine);
+    text-align:center;line-height:1.6;margin-bottom:14px}
+  .intro .lead .em{background:linear-gradient(transparent 60%,var(--accent-gold-soft) 60%)}
+  .intro-points{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+  .intro-pt{padding:8px 4px;background:var(--bg-cream);border-radius:10px}
+  .intro-pt .ic{font-size:22px;line-height:1;margin-bottom:4px}
+  .intro-pt .tx{font-size:11px;color:var(--text-dark);font-weight:700;line-height:1.4}
+  .intro .arrow-down{text-align:center;margin-top:14px;color:var(--accent-gold);
+    font-size:18px;animation:bounce 1.6s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+  /* === Section base === */
+  section{padding:48px 24px}
+  .section-title{font-size:20px;font-weight:800;color:var(--main-wine);
+    margin-bottom:8px;display:inline-block;position:relative;padding-bottom:8px}
+  .section-title::after{content:"";position:absolute;left:0;bottom:0;
+    width:36px;height:2px;background:var(--accent-gold)}
+  .section-lead{font-size:13px;color:var(--text-mute);margin-bottom:24px}
+
+  /* === Tasting steps === */
+  .steps{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+  .step{background:var(--card-white);border-radius:16px;padding:22px 20px;
+    box-shadow:var(--shadow);border-left:4px solid var(--accent-gold)}
+  .step-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .step-head .icon{width:48px;height:48px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent-gold) 0%,#B8924A 100%);
+    color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;box-shadow:0 3px 8px rgba(201,168,76,.3)}
+  .step-head .text-block{flex:1}
+  .step-head .num{font-size:11px;letter-spacing:.2em;color:var(--accent-gold);
+    font-weight:700}
+  .step-head .ttl{font-size:19px;font-weight:800;color:var(--main-wine);line-height:1.2}
+  .step-head .ttl .en{font-size:11px;color:var(--text-mute);margin-left:8px;
+    font-weight:500;letter-spacing:.1em}
+  .step .desc{font-size:13.5px;color:var(--text-dark);margin-bottom:16px}
+
+  /* --- 見る: color swatches --- */
+  .colors{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+  .color-cell{text-align:center}
+  .swatch{width:100%;aspect-ratio:1;border-radius:50%;
+    box-shadow:inset 0 -3px 6px rgba(0,0,0,.15),0 2px 4px rgba(0,0,0,.08);
+    border:2px solid #fff;margin-bottom:4px}
+  .sw-lemon{background:radial-gradient(circle at 35% 35%,#F5E89A,#E8D060)}
+  .sw-gold{background:radial-gradient(circle at 35% 35%,#E8B95E,#B8862A)}
+  .sw-amber{background:radial-gradient(circle at 35% 35%,#D08A3E,#8E5A1E)}
+  .sw-rose{background:radial-gradient(circle at 35% 35%,#F4A8B0,#D6657A)}
+  .sw-ruby{background:radial-gradient(circle at 35% 35%,#C03048,#7A1226)}
+  .sw-deep{background:radial-gradient(circle at 35% 35%,#5A0E1E,#2A0510)}
+  .color-cell .nm{font-size:10px;color:var(--text-dark);font-weight:600;line-height:1.2}
+  .colors-legend{display:flex;justify-content:space-between;margin-top:10px;
+    font-size:10px;color:var(--text-mute);padding:0 4px}
+  .colors-legend span{position:relative;padding-left:16px}
+  .colors-legend span::before{content:"";position:absolute;left:0;top:50%;
+    width:12px;height:1px;background:var(--accent-gold)}
+
+  /* --- 嗅ぐ: aroma chips --- */
+  .aromas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .aroma{background:var(--bg-cream);border:1px solid var(--accent-gold-soft);
+    border-radius:999px;padding:8px 14px 8px 10px;font-size:12px;font-weight:600;
+    color:var(--text-dark);display:inline-flex;align-items:center;gap:6px}
+  .aroma .em{font-size:16px}
+  .aroma-hint{font-size:11px;color:var(--text-mute);margin-top:10px;
+    padding:8px 12px;background:rgba(201,168,76,.1);border-radius:8px;
+    border-left:2px solid var(--accent-gold)}
+
+  /* --- 飲む: taste meters --- */
+  .meters{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .meter{}
+  .meter-labels{display:flex;justify-content:space-between;
+    font-size:11px;color:var(--text-mute);font-weight:700;margin-bottom:5px}
+  .meter-labels .left{color:var(--main-wine)}
+  .meter-labels .right{color:var(--main-wine)}
+  .meter-bar{position:relative;height:8px;background:var(--bg-cream);
+    border-radius:999px;overflow:visible}
+  .meter-bar::before{content:"";position:absolute;left:0;top:0;bottom:0;right:0;
+    background:linear-gradient(90deg,var(--accent-gold-soft) 0%,var(--accent-gold) 50%,var(--main-wine) 100%);
+    border-radius:999px;opacity:.35}
+  .meter-bar .marker{position:absolute;top:50%;width:18px;height:18px;
+    border-radius:50%;background:var(--main-wine);transform:translate(-50%,-50%);
+    box-shadow:0 2px 6px rgba(139,26,43,.4);border:2px solid #fff}
+  .meter-eg{font-size:11px;color:var(--text-mute);margin-top:4px;text-align:center}
+
+  /* === Pairing cards === */
+  .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .pair{background:var(--card-white);border-radius:12px;padding:16px 12px;
+    box-shadow:var(--shadow);text-align:center;border-top:3px solid var(--main-wine)}
+  .pair .emoji{font-size:32px;line-height:1;margin-bottom:8px}
+  .pair .name{font-size:13px;font-weight:700;color:var(--text-dark);
+    line-height:1.4;margin-bottom:4px}
+  .pair .wine{font-size:11px;color:var(--main-wine);font-weight:600;
+    background:rgba(139,26,43,.06);padding:2px 8px;border-radius:999px;
+    display:inline-block;margin-top:4px}
+  .season-tag{display:inline-block;background:var(--accent-gold);color:#fff;
+    font-size:11px;font-weight:700;letter-spacing:.1em;
+    padding:3px 10px;border-radius:4px;margin-bottom:12px}
+
+  /* === Bar banner === */
+  .bar-banner{background:var(--main-wine);color:#fff;padding:40px 24px;
+    text-align:center;position:relative;margin:0 -24px;
+    background-image:radial-gradient(circle at 20% 20%,rgba(201,168,76,.12) 0%,transparent 40%),
+                     radial-gradient(circle at 80% 80%,rgba(201,168,76,.10) 0%,transparent 40%)}
+  .bar-banner::before,.bar-banner::after{content:"";position:absolute;left:24px;right:24px;
+    height:1px;background:var(--accent-gold);opacity:.5}
+  .bar-banner::before{top:16px}
+  .bar-banner::after{bottom:16px}
+  .bar-banner .label{font-size:11px;letter-spacing:.3em;color:var(--accent-gold);
+    margin-bottom:14px;font-weight:600}
+  .bar-banner h2{font-size:22px;font-weight:800;line-height:1.5;margin-bottom:8px}
+  .bar-banner h2 .price{color:var(--accent-gold)}
+  .bar-banner .sub{font-size:14px;color:rgba(255,255,255,.85);margin-bottom:24px}
+  .bar-hours{display:inline-block;margin-top:18px;font-size:14px;color:#fff;
+    border-top:1px solid rgba(201,168,76,.4);padding-top:14px;
+    letter-spacing:.03em;font-weight:600}
+  .bar-hours .bh-k{color:var(--accent-gold);font-weight:700;
+    font-size:11px;letter-spacing:.2em;margin-right:8px}
+  .bar-note{font-size:11px;color:rgba(255,255,255,.7);margin-top:6px;
+    letter-spacing:.02em}
+
+  /* === Accordion === */
+  .accordion{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  details{background:var(--card-white);border-radius:12px;box-shadow:var(--shadow);
+    overflow:hidden;border-left:3px solid var(--accent-gold)}
+  details summary{list-style:none;cursor:pointer;padding:18px 20px;
+    font-size:15px;font-weight:700;color:var(--main-wine);
+    display:flex;justify-content:space-between;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--accent-gold);font-size:22px;
+    font-weight:300;transition:transform .2s}
+  details[open] summary::after{content:"−"}
+  details .content{padding:0 20px 20px;font-size:14px;color:var(--text-dark);
+    border-top:1px dashed var(--accent-gold-soft);padding-top:14px}
+  details .content p{margin-bottom:10px}
+  details .content p:last-child{margin-bottom:0}
+  .temp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .temp-cell{background:var(--bg-cream);padding:10px;border-radius:8px;text-align:center}
+  .temp-cell .t-label{font-size:12px;color:var(--text-mute);font-weight:600}
+  .temp-cell .t-val{font-size:15px;color:var(--main-wine);font-weight:800;margin-top:2px}
+
+  .link-btn{display:inline-flex;align-items:center;gap:6px;
+    color:var(--main-wine);font-weight:700;font-size:14px;
+    text-decoration:none;border-bottom:2px solid var(--accent-gold);
+    padding-bottom:2px;margin-top:8px}
+
+  /* === Story link card === */
+  .story-link-card{background:var(--card-white);border-radius:16px;
+    padding:32px 24px;text-align:center;box-shadow:var(--shadow);
+    border:1px solid var(--accent-gold-soft);position:relative;overflow:hidden}
+  .story-link-card::before{content:"";position:absolute;top:0;left:0;right:0;
+    height:4px;background:linear-gradient(90deg,var(--main-wine),var(--accent-gold),var(--main-wine))}
+  .sl-label{font-size:10px;letter-spacing:.35em;color:var(--accent-gold);
+    font-weight:800;margin-bottom:10px}
+  .sl-title{font-size:22px;font-weight:800;color:var(--main-wine);
+    line-height:1.4;margin-bottom:12px}
+  .sl-lead{font-size:13px;color:var(--text-mute);margin-bottom:20px}
+  .sl-btn{display:inline-block;background:var(--main-wine);color:#fff;
+    font-size:15px;font-weight:700;letter-spacing:.03em;
+    padding:14px 32px;border-radius:999px;text-decoration:none;
+    box-shadow:0 4px 12px rgba(139,26,43,.25);transition:transform .2s}
+  .sl-btn:active{transform:scale(.97)}
+  .sl-divider{margin:24px 0 16px;text-align:center;position:relative}
+  .sl-divider::before{content:"";position:absolute;top:50%;left:0;right:0;
+    height:1px;background:var(--accent-gold-soft)}
+  .sl-divider span{position:relative;background:var(--card-white);
+    padding:0 12px;color:var(--accent-gold);font-size:14px;font-weight:700}
+  .sl-sub{font-size:12px;color:var(--text-mute);font-style:italic;
+    line-height:1.7}
+
+  /* === Footer === */
+  footer{padding:32px 24px 48px;text-align:center;font-size:11px;
+    color:var(--text-mute);border-top:1px dashed var(--accent-gold-soft);margin-top:8px}
+  footer .shop{font-size:13px;color:var(--main-wine);font-weight:700;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<!-- ===== First View: Hero + イントロ ===== -->
+<header class="hero">
+  <span class="badge">WINE GUIDE</span>
+  <h1>ワインって、<br>こんなに楽しい</h1>
+  <p class="sub">今日の1本を、見つけよう</p>
+</header>
+
+<div class="intro">
+  <p class="lead">
+    <span class="em">五感で味わう</span>のが、<br>
+    ワインの本当の楽しさ。
+  </p>
+  <div class="intro-points">
+    <div class="intro-pt">
+      <div class="ic">👀</div>
+      <div class="tx">色を<br>見る</div>
+    </div>
+    <div class="intro-pt">
+      <div class="ic">👃</div>
+      <div class="tx">香りを<br>嗅ぐ</div>
+    </div>
+    <div class="intro-pt">
+      <div class="ic">🍷</div>
+      <div class="tx">味を<br>感じる</div>
+    </div>
+  </div>
+  <div class="arrow-down">▼</div>
+</div>
+
+<!-- ===== 1. テイスティング3ステップ（ビジュアル付） ===== -->
+<section>
+  <h2 class="section-title">テイスティング 3ステップ</h2>
+  <p class="section-lead">あなたの感じたままに。</p>
+  <div class="steps">
+
+    <!-- 見る -->
+    <div class="step">
+      <div class="step-head">
+        <div class="icon">👀</div>
+        <div class="text-block">
+          <div class="num">STEP 1</div>
+          <div class="ttl">見る<span class="en">— LOOK</span></div>
+        </div>
+      </div>
+      <p class="desc">グラスを傾けて色を眺めよう。同じ「白」「赤」でも、こんなに表情が違います。</p>
+      <div class="colors">
+        <div class="color-cell"><div class="swatch sw-lemon"></div><div class="nm">淡黄</div></div>
+        <div class="color-cell"><div class="swatch sw-gold"></div><div class="nm">黄金</div></div>
+        <div class="color-cell"><div class="swatch sw-amber"></div><div class="nm">琥珀</div></div>
+        <div class="color-cell"><div class="swatch sw-rose"></div><div class="nm">ロゼ</div></div>
+        <div class="color-cell"><div class="swatch sw-ruby"></div><div class="nm">ルビー</div></div>
+        <div class="color-cell"><div class="swatch sw-deep"></div><div class="nm">深紅</div></div>
+      </div>
+      <div class="colors-legend">
+        <span>若い・軽やか</span>
+        <span>熟成・濃厚</span>
+      </div>
+    </div>
+
+    <!-- 嗅ぐ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="icon">👃</div>
+        <div class="text-block">
+          <div class="num">STEP 2</div>
+          <div class="ttl">嗅ぐ<span class="en">— SMELL</span></div>
+        </div>
+      </div>
+      <p class="desc">グラスを軽く回して香りを吸い込んで。「何の香りに似てる？」を探そう。</p>
+      <div class="aromas">
+        <span class="aroma"><span class="em">🍓</span>ベリー</span>
+        <span class="aroma"><span class="em">🍋</span>シトラス</span>
+        <span class="aroma"><span class="em">🍑</span>白桃</span>
+        <span class="aroma"><span class="em">🌸</span>花</span>
+        <span class="aroma"><span class="em">🌿</span>ハーブ</span>
+        <span class="aroma"><span class="em">🍯</span>蜂蜜</span>
+        <span class="aroma"><span class="em">🌰</span>ナッツ</span>
+        <span class="aroma"><span class="em">🪵</span>樽</span>
+      </div>
+      <p class="aroma-hint">💡 「なんだかいい香り」── その感覚こそが、ワインを味わう第一歩。</p>
+    </div>
+
+    <!-- 飲む -->
+    <div class="step">
+      <div class="step-head">
+        <div class="icon">🍷</div>
+        <div class="text-block">
+          <div class="num">STEP 3</div>
+          <div class="ttl">飲む<span class="en">— TASTE</span></div>
+        </div>
+      </div>
+      <p class="desc">口に含んでゆっくり味わう。下の3つの軸で「自分はどっち寄り？」を感じてみて。</p>
+      <div class="meters">
+        <div class="meter">
+          <div class="meter-labels"><span class="left">甘い</span><span class="right">辛口</span></div>
+          <div class="meter-bar"><div class="marker" style="left:35%"></div></div>
+          <div class="meter-eg">例：デザートワイン ⇄ シャブリ</div>
+        </div>
+        <div class="meter">
+          <div class="meter-labels"><span class="left">軽やか</span><span class="right">どっしり</span></div>
+          <div class="meter-bar"><div class="marker" style="left:55%"></div></div>
+          <div class="meter-eg">例：ピノ・ノワール ⇄ カベルネ</div>
+        </div>
+        <div class="meter">
+          <div class="meter-labels"><span class="left">さっぱり</span><span class="right">濃厚</span></div>
+          <div class="meter-bar"><div class="marker" style="left:50%"></div></div>
+          <div class="meter-eg">例：ソーヴィニヨン ⇄ シャルドネ</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 2. 季節×料理ペアリング（5月：春〜初夏） ===== -->
+<section>
+  <span class="season-tag">SPRING / EARLY SUMMER</span>
+  <h2 class="section-title">今夜これに合う</h2>
+  <p class="section-lead">5月の食卓に、ぴったりの1本を。</p>
+  <div class="pair-grid">
+    <div class="pair">
+      <div class="emoji">🍝</div>
+      <div class="name">春野菜のパスタ</div>
+      <div class="wine">辛口 白</div>
+    </div>
+    <div class="pair">
+      <div class="emoji">🍋</div>
+      <div class="name">グリル鶏の<br>レモン添え</div>
+      <div class="wine">爽やか 白</div>
+    </div>
+    <div class="pair">
+      <div class="emoji">🐟</div>
+      <div class="name">初鰹のたたき</div>
+      <div class="wine">軽め 赤</div>
+    </div>
+    <div class="pair">
+      <div class="emoji">🥗</div>
+      <div class="name">新玉ねぎの<br>サラダ</div>
+      <div class="wine">フレッシュ ロゼ</div>
+    </div>
+    <div class="pair">
+      <div class="emoji">🍅</div>
+      <div class="name">トマトの<br>カプレーゼ</div>
+      <div class="wine">スパークリング</div>
+    </div>
+    <div class="pair">
+      <div class="emoji">🍲</div>
+      <div class="name">冷製スープ</div>
+      <div class="wine">フルーティ 白</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. バル誘導バナー ===== -->
+<section style="padding:0 24px">
+  <div class="bar-banner">
+    <div class="label">★ 隣接バルのご案内 ★</div>
+    <h2>同じ系統を<br><span class="price">220円〜</span>試せます</h2>
+    <p class="sub">隣のバルで、グラス1杯から体験できます</p>
+    <p class="bar-hours"><span class="bh-k">バル営業時間</span>9:00 〜 21:00</p>
+    <p class="bar-note">※ 店舗は22:00まで営業しております</p>
+  </div>
+</section>
+
+<!-- ===== 4. Wine Story 導線カード ===== -->
+<section>
+  <div class="story-link-card">
+    <div class="sl-label">WINE STORY</div>
+    <h3 class="sl-title">ひと口の奥にある、<br>もうひとつの物語。</h3>
+    <p class="sl-lead">造り手の手のぬくもり、畑を吹き抜けた風、<br>瓶詰めまでの長い時間──<br>背景を知れば、味わいはもっと深くなる。</p>
+    <a href="wine-story.html" class="sl-btn">このワインの物語を読む →</a>
+    <div class="sl-divider"><span>＋</span></div>
+    <p class="sl-sub">飲む前のひととき、グラスの向こう側に少しだけ想いを馳せて。</p>
+  </div>
+</section>
+
+<!-- ===== 5. 基本ガイド アコーディオン（最下部） ===== -->
+<section style="padding-top:8px">
+  <h2 class="section-title">基本ガイド</h2>
+  <p class="section-lead">押さえておきたい基礎をぎゅっと。</p>
+  <div class="accordion">
+    <details>
+      <summary>保存方法</summary>
+      <div class="content">
+        <p><strong style="color:var(--main-wine)">開封前：</strong>直射日光と振動を避け、12〜15℃くらいの涼しい場所へ。冷蔵庫の野菜室もOK。横に寝かせるとコルクが乾燥しません。</p>
+        <p><strong style="color:var(--main-wine)">開封後：</strong>コルクを挿し直し、冷蔵庫で立てて保存。3〜5日以内に飲み切るのがおすすめ。</p>
+      </div>
+    </details>
+    <details>
+      <summary>飲み頃温度</summary>
+      <div class="content">
+        <p>冷やしすぎても、ぬるすぎても香りが感じにくくなります。</p>
+        <div class="temp-grid">
+          <div class="temp-cell"><div class="t-label">スパークリング</div><div class="t-val">6〜8℃</div></div>
+          <div class="temp-cell"><div class="t-label">白ワイン</div><div class="t-val">8〜12℃</div></div>
+          <div class="temp-cell"><div class="t-label">ロゼ</div><div class="t-val">8〜12℃</div></div>
+          <div class="temp-cell"><div class="t-label">赤ワイン</div><div class="t-val">14〜18℃</div></div>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>開け方ガイド</summary>
+      <div class="content">
+        <p>① キャップシールをナイフで切り取る<br>② コルクの中央にスクリューを垂直に差す<br>③ ゆっくり回して引き上げる<br>④ 最後はコルクを手で抜くと優雅</p>
+        <p>割れたら茶こしを使えば大丈夫。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="shop">イオンリカー 碑文谷店</div>
+  <div>ワイン売り場より</div>
+</footer>
+
+</body>
+</html>
