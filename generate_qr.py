@@ -8,10 +8,11 @@ import qrcode
 from qrcode.constants import ERROR_CORRECT_H
 
 # ─── 公開URL（GitHub Pages・本番運用URL） ───
-URL = "https://atsu-job.github.io/wine-qr-landing/wine-enjoy.html"
+BASE = "https://atsu-job.github.io/wine-qr-landing"
 
 JOBS = [
-    ("wine-guide-qr.png", URL, "公開URL"),
+    ("wine-guide-qr.png", f"{BASE}/wine-enjoy.html", "楽しみ方ガイド"),
+    ("wine-mood-qr.png",  f"{BASE}/wine-mood.html",  "気分診断"),
 ]
 
 FILL_COLOR = "#8B1A2B"  # エンジ

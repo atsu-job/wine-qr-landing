@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8B1A2B">
+<title>今夜の気分は？｜イオンリカー碑文谷店</title>
+<style>
+  :root{
+    --bg-cream:#FDF8F0;
+    --main-wine:#8B1A2B;
+    --main-wine-dark:#6E1422;
+    --accent-gold:#C9A84C;
+    --accent-gold-soft:#E5D49A;
+    --text-dark:#2D1A20;
+    --text-mute:#6E5B5F;
+    --card-white:#FFFFFF;
+    --shadow:0 2px 12px rgba(45,26,32,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg-cream);color:var(--text-dark);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+    line-height:1.7;-webkit-text-size-adjust:100%}
+  body{max-width:480px;margin:0 auto;background:var(--bg-cream);overflow-x:hidden}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  /* === Hero === */
+  .hero{background:linear-gradient(160deg,var(--main-wine) 0%,var(--main-wine-dark) 100%);
+    color:#fff;padding:48px 24px 40px;position:relative;text-align:center}
+  .hero::after{content:"";display:block;width:64px;height:3px;background:var(--accent-gold);
+    margin:20px auto 0;border-radius:2px}
+  .hero .badge{display:inline-block;font-size:11px;letter-spacing:.3em;
+    color:var(--main-wine);background:var(--accent-gold);
+    padding:5px 14px;border-radius:999px;margin-bottom:16px;font-weight:800}
+  .hero h1{font-size:30px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+  .hero .sub{color:var(--accent-gold);font-size:13px;margin-top:12px;font-weight:500}
+
+  /* === Section base === */
+  section{padding:40px 24px}
+  .section-title{font-size:20px;font-weight:800;color:var(--main-wine);
+    margin-bottom:8px;display:inline-block;position:relative;padding-bottom:8px}
+  .section-title::after{content:"";position:absolute;left:0;bottom:0;
+    width:36px;height:2px;background:var(--accent-gold)}
+
+  /* === Quiz === */
+  .quiz-intro{text-align:center;margin-bottom:28px}
+  .quiz-intro .ask{font-size:19px;font-weight:800;color:var(--main-wine);
+    line-height:1.5;margin-bottom:8px}
+  .quiz-intro .ask .em{background:linear-gradient(transparent 60%,var(--accent-gold-soft) 60%)}
+  .quiz-intro .hint{font-size:12px;color:var(--text-mute);letter-spacing:.05em}
+
+  .mood-list{display:flex;flex-direction:column;gap:14px}
+  .mood-btn{display:flex;align-items:center;gap:16px;width:100%;
+    background:var(--card-white);border-radius:16px;padding:20px 18px;
+    box-shadow:var(--shadow);border-left:4px solid var(--accent-gold);
+    text-align:left;transition:transform .12s,box-shadow .12s}
+  .mood-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(45,26,32,.12)}
+  .mood-btn:active{transform:scale(.98)}
+  .mood-btn .icon{font-size:36px;line-height:1;flex-shrink:0;width:48px;text-align:center}
+  .mood-btn .body{flex:1}
+  .mood-btn .key{font-size:11px;letter-spacing:.2em;color:var(--accent-gold);
+    font-weight:800;display:block;margin-bottom:2px}
+  .mood-btn .text{font-size:14px;color:var(--text-dark);font-weight:700;line-height:1.5}
+  .mood-btn .arrow{color:var(--main-wine);font-size:18px;font-weight:800;flex-shrink:0}
+
+  /* === Result === */
+  .result{display:none;animation:fadeIn .35s ease}
+  .result.show{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .result-card{background:var(--card-white);border-radius:18px;padding:28px 22px;
+    box-shadow:var(--shadow);border-top:5px solid var(--main-wine);position:relative}
+  .result-badge{display:inline-block;font-size:11px;letter-spacing:.25em;color:#fff;
+    background:var(--accent-gold);padding:5px 14px;border-radius:4px;font-weight:800;margin-bottom:14px}
+  .result-icon{font-size:52px;text-align:center;line-height:1;margin-bottom:14px}
+  .result-title{font-size:21px;font-weight:800;color:var(--main-wine);
+    line-height:1.5;text-align:center;margin-bottom:18px;
+    padding-bottom:18px;border-bottom:1px dashed var(--accent-gold-soft)}
+  .result-scene{font-size:14px;color:var(--text-dark);line-height:1.9;
+    margin-bottom:24px}
+
+  /* === Password ticket === */
+  .password-box{position:relative;background:linear-gradient(135deg,#FFF8E5 0%,#FFEFC2 100%);
+    border:2px dashed var(--accent-gold);border-radius:14px;padding:20px 18px 22px;
+    text-align:center;margin-bottom:22px}
+  .password-box::before,.password-box::after{content:"";position:absolute;top:50%;
+    width:18px;height:18px;background:var(--bg-cream);border-radius:50%;
+    transform:translateY(-50%)}
+  .password-box::before{left:-10px}
+  .password-box::after{right:-10px}
+  .pw-lead{font-size:11px;letter-spacing:.2em;color:var(--main-wine-dark);
+    font-weight:800;margin-bottom:10px}
+  .pw-lead .arrow{color:var(--accent-gold);margin:0 4px}
+  .pw-text{font-size:18px;font-weight:800;color:var(--main-wine);
+    line-height:1.6;letter-spacing:0;padding:10px 0;
+    border-top:1px solid rgba(201,168,76,.4);
+    border-bottom:1px solid rgba(201,168,76,.4);
+    word-break:keep-all;overflow-wrap:break-word}
+  .pw-text .quote{color:var(--accent-gold);font-size:22px;font-weight:900;
+    vertical-align:middle;margin:0 2px}
+  .pw-foot{font-size:11px;color:var(--text-mute);margin-top:10px;letter-spacing:.05em}
+
+  /* === Pairing chips === */
+  .pairing-block{margin-bottom:20px}
+  .pairing-h{font-size:11px;letter-spacing:.2em;color:var(--accent-gold);
+    font-weight:800;margin-bottom:10px;padding-left:10px;
+    border-left:3px solid var(--accent-gold)}
+  .pairing-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--bg-cream);border:1px solid var(--accent-gold-soft);
+    border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;
+    color:var(--text-dark)}
+
+  /* === Retry === */
+  .retry-btn{display:block;width:100%;background:transparent;
+    border:2px solid var(--main-wine);color:var(--main-wine);
+    font-size:14px;font-weight:700;padding:12px 24px;border-radius:999px;
+    transition:background .15s,color .15s}
+  .retry-btn:hover{background:var(--main-wine);color:#fff}
+  .retry-btn:active{transform:scale(.97)}
+
+  /* === Subtle link === */
+  .more-link{text-align:center;margin-top:24px;font-size:12px;color:var(--text-mute)}
+  .more-link a{color:var(--main-wine);font-weight:700;text-decoration:none;
+    border-bottom:1px solid var(--accent-gold)}
+
+  /* === Bar banner (same as other pages) === */
+  .bar-banner{background:var(--main-wine);color:#fff;padding:40px 24px;
+    text-align:center;position:relative;margin:0 -24px;
+    background-image:radial-gradient(circle at 20% 20%,rgba(201,168,76,.12) 0%,transparent 40%),
+                     radial-gradient(circle at 80% 80%,rgba(201,168,76,.10) 0%,transparent 40%)}
+  .bar-banner::before,.bar-banner::after{content:"";position:absolute;left:24px;right:24px;
+    height:1px;background:var(--accent-gold);opacity:.5}
+  .bar-banner::before{top:16px}
+  .bar-banner::after{bottom:16px}
+  .bar-banner .label{font-size:11px;letter-spacing:.3em;color:var(--accent-gold);
+    margin-bottom:14px;font-weight:600}
+  .bar-banner h2{font-size:22px;font-weight:800;line-height:1.5;margin-bottom:8px}
+  .bar-banner h2 .price{color:var(--accent-gold)}
+  .bar-banner .sub{font-size:14px;color:rgba(255,255,255,.85);margin-bottom:8px}
+  .bar-hours{display:inline-block;margin-top:18px;font-size:14px;color:#fff;
+    border-top:1px solid rgba(201,168,76,.4);padding-top:14px;
+    letter-spacing:.03em;font-weight:600}
+  .bar-hours .bh-k{color:var(--accent-gold);font-weight:700;
+    font-size:11px;letter-spacing:.2em;margin-right:8px}
+  .bar-note{font-size:11px;color:rgba(255,255,255,.7);margin-top:6px;
+    letter-spacing:.02em}
+
+  /* === Footer === */
+  footer{padding:32px 24px 48px;text-align:center;font-size:11px;
+    color:var(--text-mute);border-top:1px dashed var(--accent-gold-soft);margin-top:8px}
+  footer .shop{font-size:13px;color:var(--main-wine);font-weight:700;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">MOOD CHECK</span>
+  <h1>今夜の気分は？</h1>
+  <p class="sub">30秒で見つかる、あなたにぴったりのワイン体験</p>
+</header>
+
+<!-- ===== 質問 ===== -->
+<section id="quiz">
+  <div class="quiz-intro">
+    <p class="ask">今夜、<span class="em">どんな気分で過ごしたい？</span></p>
+    <p class="hint">直感で選んでください</p>
+  </div>
+  <div class="mood-list">
+    <button class="mood-btn" data-mood="A">
+      <span class="icon">🛋️</span>
+      <span class="body">
+        <span class="key">A</span>
+        <span class="text">一人で映画でも見ながら、<br>ゆったりリラックスしたい</span>
+      </span>
+      <span class="arrow">→</span>
+    </button>
+    <button class="mood-btn" data-mood="B">
+      <span class="icon">🍻</span>
+      <span class="body">
+        <span class="key">B</span>
+        <span class="text">仲間と集まって、<br>ワイワイ盛り上がりたい</span>
+      </span>
+      <span class="arrow">→</span>
+    </button>
+    <button class="mood-btn" data-mood="C">
+      <span class="icon">🍽️</span>
+      <span class="body">
+        <span class="key">C</span>
+        <span class="text">ちょっといい料理を作って、<br>特別なディナーにしたい</span>
+      </span>
+      <span class="arrow">→</span>
+    </button>
+    <button class="mood-btn" data-mood="D">
+      <span class="icon">✨</span>
+      <span class="body">
+        <span class="key">D</span>
+        <span class="text">いつもと違う、<br>新しい味に出会いたい</span>
+      </span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===== 結果 A：癒し系 ===== -->
+<section class="result" id="result-A">
+  <div class="result-card">
+    <span class="result-badge">あなたへのおすすめ</span>
+    <div class="result-icon">🛋️</div>
+    <h2 class="result-title">『自分を甘やかす、<br>癒しのワイン体験』</h2>
+    <p class="result-scene">
+      お気に入りの映画、ふかふかのソファ。フルーティーな白ワインを片手に、今夜はあなただけの時間。
+      仕事も、SNSも、いったん全部おやすみ。グラスを傾けるたび、肩の力がふっと抜けていきます。
+    </p>
+    <div class="password-box">
+      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
+      <p class="pw-text"><span class="quote">「</span>癒し系のワインください<span class="quote">」</span></p>
+      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+    </div>
+    <div class="pairing-block">
+      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-chips">
+        <span class="chip">🧀 チーズ</span>
+        <span class="chip">🍖 生ハム</span>
+        <span class="chip">🥜 ナッツ</span>
+        <span class="chip">🍫 ダークチョコ</span>
+      </div>
+    </div>
+    <button class="retry-btn" data-retry>もう一度診断する</button>
+  </div>
+  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
+</section>
+
+<!-- ===== 結果 B：パーティー系 ===== -->
+<section class="result" id="result-B">
+  <div class="result-card">
+    <span class="result-badge">あなたへのおすすめ</span>
+    <div class="result-icon">🍻</div>
+    <h2 class="result-title">『みんなで盛り上がる、<br>楽しいワイン体験』</h2>
+    <p class="result-scene">
+      仲間と肩を寄せ、グラスを合わせる。気軽にゴクゴクいける1本があれば、その夜はずっと笑顔です。
+      味わいよりも、その場の空気を運ぶワイン。みんなで「これ美味しい！」って言い合える、そんな相棒を。
+    </p>
+    <div class="password-box">
+      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
+      <p class="pw-text"><span class="quote">「</span>みんなで盛り上がるワインください<span class="quote">」</span></p>
+      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+    </div>
+    <div class="pairing-block">
+      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-chips">
+        <span class="chip">🍕 ピザ</span>
+        <span class="chip">🍗 唐揚げ</span>
+        <span class="chip">🥖 バゲット盛り</span>
+        <span class="chip">🍤 フィンガーフード</span>
+      </div>
+    </div>
+    <button class="retry-btn" data-retry>もう一度診断する</button>
+  </div>
+  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
+</section>
+
+<!-- ===== 結果 C：スペシャル系 ===== -->
+<section class="result" id="result-C">
+  <div class="result-card">
+    <span class="result-badge">あなたへのおすすめ</span>
+    <div class="result-icon">🍽️</div>
+    <h2 class="result-title">『特別な夜を彩る、<br>ワンランク上のワイン体験』</h2>
+    <p class="result-scene">
+      いつもより少しだけ手の込んだ料理。テーブルに置かれた一本のワインが、夜を格別なものに変えてくれます。
+      何気ない平日の夜も、この一本で記念日に。グラスを合わせる相手も、きっと笑顔になるはずです。
+    </p>
+    <div class="password-box">
+      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
+      <p class="pw-text"><span class="quote">「</span>特別な夜にぴったりのワインください<span class="quote">」</span></p>
+      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+    </div>
+    <div class="pairing-block">
+      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-chips">
+        <span class="chip">🥩 ステーキ</span>
+        <span class="chip">🍝 パスタ</span>
+        <span class="chip">🦆 鴨ロースト</span>
+        <span class="chip">🐟 白身魚のソテー</span>
+      </div>
+    </div>
+    <button class="retry-btn" data-retry>もう一度診断する</button>
+  </div>
+  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
+</section>
+
+<!-- ===== 結果 D：冒険系 ===== -->
+<section class="result" id="result-D">
+  <div class="result-card">
+    <span class="result-badge">あなたへのおすすめ</span>
+    <div class="result-icon">✨</div>
+    <h2 class="result-title">『まだ知らない味に出会う、<br>発見のワイン体験』</h2>
+    <p class="result-scene">
+      いつもの一本も悪くない。でも今夜は、ちょっと冒険してみませんか。
+      まだ見たことのない景色が、グラスの中で待っています。「こんな味があったんだ」── そんな小さな発見が、明日のあなたの引き出しを増やしてくれます。
+    </p>
+    <div class="password-box">
+      <p class="pw-lead">店頭スタッフに <span class="arrow">↓</span> こう声をかけて</p>
+      <p class="pw-text"><span class="quote">「</span>ちょっと変わったワインください<span class="quote">」</span></p>
+      <p class="pw-foot">この合言葉でスタッフがあなたにぴったりの1本をご案内します</p>
+    </div>
+    <div class="pairing-block">
+      <div class="pairing-h">おすすめペアリング</div>
+      <div class="pairing-chips">
+        <span class="chip">🌶️ エスニック料理</span>
+        <span class="chip">🧀 個性派チーズ</span>
+        <span class="chip">🥭 ドライフルーツ</span>
+        <span class="chip">🍢 燻製おつまみ</span>
+      </div>
+    </div>
+    <button class="retry-btn" data-retry>もう一度診断する</button>
+  </div>
+  <p class="more-link">もっとワインの楽しみ方を知りたい方は <a href="wine-enjoy.html">楽しみ方ガイドへ</a></p>
+</section>
+
+<!-- ===== バル誘導バナー ===== -->
+<section style="padding:0 24px">
+  <div class="bar-banner">
+    <div class="label">★ 隣接バルのご案内 ★</div>
+    <h2>同じ系統を<br><span class="price">220円〜</span>試せます</h2>
+    <p class="sub">隣のバルで、グラス1杯から体験できます</p>
+    <p class="bar-hours"><span class="bh-k">バル営業時間</span>9:00 〜 21:00</p>
+    <p class="bar-note">※ 店舗は22:00まで営業しております</p>
+  </div>
+</section>
+
+<footer>
+  <div class="shop">イオンリカー 碑文谷店</div>
+  <div>ワイン売り場より</div>
+</footer>
+
+<script>
+  (function(){
+    var quiz = document.getElementById('quiz');
+    var results = document.querySelectorAll('.result');
+
+    function showResult(mood){
+      quiz.style.display = 'none';
+      results.forEach(function(r){ r.classList.remove('show'); });
+      var target = document.getElementById('result-' + mood);
+      if(target){ target.classList.add('show'); }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function resetQuiz(){
+      results.forEach(function(r){ r.classList.remove('show'); });
+      quiz.style.display = '';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    document.querySelectorAll('[data-mood]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        showResult(btn.getAttribute('data-mood'));
+      });
+    });
+
+    document.querySelectorAll('[data-retry]').forEach(function(btn){
+      btn.addEventListener('click', resetQuiz);
+    });
+  })();
+</script>
+
+</body>
+</html>
